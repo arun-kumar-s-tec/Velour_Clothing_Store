@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cream: #F7F4EF;
+    --sand: #E8E0D4;
+    --stone: #C4B8A8;
+    --mocha: #8B7355;
+    --espresso: #4A3728;
+    --ink: #1A1410;
+    --blush: #E8C4B0;
+    --gold: #C9A84C;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--mocha);
+    color: var(--cream);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--cream);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--stone);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--mocha);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-velour-ink text-velour-cream px-6 py-3 text-sm tracking-widest uppercase font-body font-medium transition-all duration-300 hover:bg-velour-espresso active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border border-velour-ink text-velour-ink px-6 py-3 text-sm tracking-widest uppercase font-body font-medium transition-all duration-300 hover:bg-velour-ink hover:text-velour-cream active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-velour-mocha text-sm tracking-widest uppercase font-body font-medium transition-all duration-300 hover:text-velour-ink underline-offset-4 hover:underline;
+  }
+
+  .section-label {
+    @apply font-mono text-xs tracking-widest2 uppercase text-velour-mocha;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl font-light text-velour-ink leading-tight;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, #E8E0D4 25%, #F7F4EF 50%, #E8E0D4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  .product-card-img {
+    @apply w-full h-full object-cover transition-all duration-700 ease-out;
+  }
+
+  .product-card:hover .product-card-img {
+    @apply scale-105;
+  }
+
+  /* Smooth crossfade when image src changes on hover */
+  .product-card-img[src] {
+    animation: imgFadeIn 0.35s ease-out;
+  }
+
+  @keyframes imgFadeIn {
+    from { opacity: 0.6; }
+    to   { opacity: 1; }
+  }
+
+  .nav-link {
+    @apply font-body text-sm tracking-wider uppercase text-velour-ink/70 hover:text-velour-ink transition-colors duration-200 relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 w-0 h-px bg-velour-ink transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .input-field {
+    @apply w-full border border-velour-sand bg-transparent px-4 py-3 text-sm font-body text-velour-ink placeholder-velour-stone focus:outline-none focus:border-velour-mocha transition-colors duration-200;
+  }
+
+  .tag {
+    @apply inline-block font-mono text-xs tracking-wider uppercase px-2 py-1;
+  }
+
+  .price-tag {
+    @apply font-body font-medium text-velour-ink;
+  }
+
+  .price-old {
+    @apply font-body text-velour-stone line-through;
+  }
+
+  .badge-discount {
+    @apply bg-velour-rust text-white text-xs font-mono tracking-wider px-2 py-0.5;
+  }
+
+  .badge-new {
+    @apply bg-velour-ink text-velour-cream text-xs font-mono tracking-wider px-2 py-0.5;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
