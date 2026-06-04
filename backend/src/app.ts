@@ -61,13 +61,19 @@ export const createApp = (): Application => {
 
   // Versioned REST API
   app.use(`/api/${config.server.apiVersion}`, apiRoutes);
+// Versioned API root health check
+app.get(`/api/${config.server.apiVersion}`, (_req, res) => {
+  res.json({
+    success: true,
+    message: 'VELOUR API is running 🚀',
+  });
+});
 
-  // ─── 404 for unknown routes ───────────────────────────────────────────────
-  app.use(notFoundHandler);
+// 404 handler
+app.use(notFoundHandler);
 
-  // ─── Global error handler ─────────────────────────────────────────────────
-  // Must be last; four parameters required by Express error handler signature.
-  app.use(errorHandler);
+// error handler
+app.use(errorHandler);
 
   return app;
 };

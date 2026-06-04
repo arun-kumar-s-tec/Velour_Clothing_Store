@@ -3,7 +3,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 // ─── Validate required env vars at startup ────────────────────────────────────
-const required = ['DATABASE_URL'];
+const required = [
+  'DATABASE_URL',
+  'JWT_SECRET',
+];
 
 for (const key of required) {
   if (!process.env[key]) {
@@ -13,7 +16,11 @@ for (const key of required) {
 
 // ─── Typed config object ──────────────────────────────────────────────────────
 export const config = {
-  env: (process.env.NODE_ENV ?? 'development') as 'development' | 'production' | 'test',
+  env: (process.env.NODE_ENV ?? 'development') as
+    | 'development'
+    | 'production'
+    | 'test',
+
   isDev: process.env.NODE_ENV === 'development',
   isProd: process.env.NODE_ENV === 'production',
 
@@ -41,5 +48,10 @@ export const config = {
 
   logging: {
     level: process.env.LOG_LEVEL ?? 'debug',
+  },
+
+  auth: {
+    jwtSecret: process.env.JWT_SECRET!,
+    jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   },
 } as const;

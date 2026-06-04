@@ -56,11 +56,14 @@ export class ReviewService {
         orderBy: { rating: 'desc' },
       }),
     ]);
+const ratingBreakdown = [5, 4, 3, 2, 1].map((star) => {
+  const item = distribution.find((d) => d.rating === star);
 
-    const ratingBreakdown = [5, 4, 3, 2, 1].map(star => ({
-      star,
-      count: distribution.find(d => d.rating === star)?._count.rating ?? 0,
-    }));
+  return {
+    star,
+    count: item ? ((item as any)._count?.rating ?? 0) : 0,
+  };
+});
 
     return {
       summary: {

@@ -27,6 +27,7 @@ export const useCartStore = create<CartStore>((set, get) => ({
       const existing = state.items.find(
         item => item.productId === product.id && item.size === size
       );
+
       if (existing) {
         return {
           items: state.items.map(item =>
@@ -36,8 +37,12 @@ export const useCartStore = create<CartStore>((set, get) => ({
           ),
         };
       }
+
       return {
-        items: [...state.items, { productId: product.id, size, color, quantity, product }],
+        items: [
+          ...state.items,
+          { productId: product.id, size, color, quantity, product }
+        ],
       };
     });
   },
@@ -55,6 +60,7 @@ export const useCartStore = create<CartStore>((set, get) => ({
       get().removeItem(productId, size);
       return;
     }
+
     set(state => ({
       items: state.items.map(item =>
         item.productId === productId && item.size === size
@@ -68,31 +74,32 @@ export const useCartStore = create<CartStore>((set, get) => ({
 
   applyCoupon: (code) => {
     const coupons: Record<string, number> = {
-      'VELOUR10': 10,
-      'FIRST15': 15,
-      'STYLE20': 20,
+      VELOUR10: 10,
+      FIRST15: 15,
+      STYLE20: 20,
     };
+
     const discount = coupons[code.toUpperCase()];
     if (discount) {
       set({ appliedCoupon: code.toUpperCase(), couponDiscount: discount });
       return true;
     }
+
     return false;
   },
 
   removeCoupon: () => set({ appliedCoupon: null, couponDiscount: 0 }),
 
-  getSubtotal: () => {
-    return get().items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-  },
+  getSubtotal: () =>
+    get().items.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
 
   getTotal: () => {
     const subtotal = get().getSubtotal();
-    const discount = get().couponDiscount;
-    return subtotal - (subtotal * discount) / 100;
+    return subtotal - (subtotal * get().couponDiscount) / 100;
   },
 
-  getItemCount: () => get().items.reduce((sum, item) => sum + item.quantity, 0),
+  getItemCount: () =>
+    get().items.reduce((sum, item) => sum + item.quantity, 0),
 }));
 
 // ─── Wishlist Store ───────────────────────────────────────────────────────────
@@ -110,22 +117,26 @@ export const useWishlistStore = create<WishlistStore>((set, get) => ({
   addItem: (product) => {
     if (!get().isWishlisted(product.id)) {
       set(state => ({
-        items: [...state.items, {
-          productId: product.id,
-          product,
-          addedAt: new Date().toISOString(),
-        }],
+        items: [
+          ...state.items,
+          {
+            productId: product.id,
+            product,
+            addedAt: new Date().toISOString(),
+          },
+        ],
       }));
     }
   },
 
   removeItem: (productId) => {
-    set(state => ({ items: state.items.filter(i => i.productId !== productId) }));
+    set(state => ({
+      items: state.items.filter(i => i.productId !== productId),
+    }));
   },
 
-  isWishlisted: (productId) => {
-    return get().items.some(i => i.productId === productId);
-  },
+  isWishlisted: (productId) =>
+    get().items.some(i => i.productId === productId),
 
   toggleWishlist: (product) => {
     if (get().isWishlisted(product.id)) {
@@ -136,18 +147,18 @@ export const useWishlistStore = create<WishlistStore>((set, get) => ({
   },
 }));
 
-// ─── UI Store ─────────────────────────────────────────────────────────────────
+// ─── UI STORE ───────────────────────────────────────────────────────────────
 interface UIStore {
   isSearchOpen: boolean;
   isMobileMenuOpen: boolean;
   isCartDrawerOpen: boolean;
+  toast: { message: string; type: 'success' | 'error' | 'info' } | null;
   openSearch: () => void;
   closeSearch: () => void;
   toggleMobileMenu: () => void;
   closeMobileMenu: () => void;
   openCartDrawer: () => void;
   closeCartDrawer: () => void;
-  toast: { message: string; type: 'success' | 'error' | 'info' } | null;
   showToast: (message: string, type?: 'success' | 'error' | 'info') => void;
   hideToast: () => void;
 }
@@ -160,8 +171,12 @@ export const useUIStore = create<UIStore>((set) => ({
 
   openSearch: () => set({ isSearchOpen: true }),
   closeSearch: () => set({ isSearchOpen: false }),
-  toggleMobileMenu: () => set(state => ({ isMobileMenuOpen: !state.isMobileMenuOpen })),
+
+  toggleMobileMenu: () =>
+    set(state => ({ isMobileMenuOpen: !state.isMobileMenuOpen })),
+
   closeMobileMenu: () => set({ isMobileMenuOpen: false }),
+
   openCartDrawer: () => set({ isCartDrawerOpen: true }),
   closeCartDrawer: () => set({ isCartDrawerOpen: false }),
 
@@ -169,79 +184,35 @@ export const useUIStore = create<UIStore>((set) => ({
     set({ toast: { message, type } });
     setTimeout(() => set({ toast: null }), 3000);
   },
+
   hideToast: () => set({ toast: null }),
 }));
 
-// ─── User Store ───────────────────────────────────────────────────────────────
-interface UserStore {
-  user: {
-    id: string;
-    name: string;
-    email: string;
-    phone: string;
-    joinedAt: string;
-  };
-  addresses: Address[];
-  orders: Order[];
+// ─── USER STORE (FIXED AUTH VERSION) ─────────────────────────────────────────
+interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  joinedAt: string;
 }
 
-export const useUserStore = create<UserStore>(() => ({
-  user: {
-    id: 'u001',
-    name: 'Aarav Mehta',
-    email: 'aarav.mehta@email.com',
-    phone: '+91 98765 43210',
-    joinedAt: '2023-09-15',
-  },
-  addresses: [
-    {
-      id: 'a001',
-      label: 'Home',
-      name: 'Aarav Mehta',
-      line1: '14, Sunrise Apartments, Park Road',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      pincode: '400 016',
-      phone: '+91 98765 43210',
-      isDefault: true,
-    },
-    {
-      id: 'a002',
-      label: 'Office',
-      name: 'Aarav Mehta',
-      line1: 'WeWork, Level 4, One BKC',
-      line2: 'Bandra Kurla Complex',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      pincode: '400 051',
-      phone: '+91 98765 43210',
-      isDefault: false,
-    },
-  ],
-  orders: [
-    {
-      id: 'VL-2024-08741',
-      date: '2024-12-01',
-      status: 'Delivered',
-      items: [],
-      total: 6480,
-      trackingId: 'BD1234567890IN',
-    },
-    {
-      id: 'VL-2024-08612',
-      date: '2024-11-18',
-      status: 'Delivered',
-      items: [],
-      total: 4990,
-      trackingId: 'BD9876543210IN',
-    },
-    {
-      id: 'VL-2024-09120',
-      date: '2024-12-12',
-      status: 'Shipped',
-      items: [],
-      total: 8990,
-      trackingId: 'BD1122334455IN',
-    },
-  ],
+interface UserStore {
+  user: User | null;
+  addresses: Address[];
+  orders: Order[];
+
+  login: (user: User) => void;
+  logout: () => void;
+}
+
+export const useUserStore = create<UserStore>((set) => ({
+  user: null, // ✅ IMPORTANT: no dummy user
+
+  addresses: [],
+  orders: [],
+
+  login: (user) => set({ user }),
+
+  logout: () => set({ user: null }),
 }));
