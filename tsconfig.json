@@ -22,13 +22,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-
-    "paths": {
-      "@/*": ["src/*"]
-    },
-
-    "ignoreDeprecations": "6.0"
+    "noFallthroughCasesInSwitch": true
   },
 
   "include": ["src/**/*"],
