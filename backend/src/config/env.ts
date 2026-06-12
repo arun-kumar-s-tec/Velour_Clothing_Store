@@ -6,6 +6,7 @@ dotenv.config();
 const required = [
   'DATABASE_URL',
   'JWT_SECRET',
+  'JWT_REFRESH_SECRET',
 ];
 
 for (const key of required) {
